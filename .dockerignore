@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!pyproject.toml
+!README.md
+!LICENSE
+!configs/
+!configs/default.yaml
+!src/
+!src/**/
+!src/**/*.py
+!src/mlinfra/default.yaml
