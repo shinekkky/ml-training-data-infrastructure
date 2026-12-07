@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.25,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mlinfra"
+version = "0.1.0"
+description = "Engineering foundation for machine learning training data infrastructure"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<3.13"
+dependencies = ["PyYAML>=6.0.2,<7"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<10",
+    "pytest-cov>=6,<8",
+    "ruff>=0.9,<1",
+]
+
+[project.scripts]
+mlinfra = "mlinfra.cli:main"
+
+[tool.hatch.build]
+# Use an import hook instead of a literal source path in the editable .pth file.
+# Python 3.11/3.12 can decode .pth files with a non-UTF-8 Windows locale.
+dev-mode-exact = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mlinfra"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

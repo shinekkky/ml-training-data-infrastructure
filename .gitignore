@@ -1,0 +1,29 @@
+# Python, tooling, and build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+build/
+dist/
+
+# Local environments and editor settings
+.venv/
+venv/
+.venv-*/
+.env
+.env.*
+.vscode/
+.idea/
+
+# Local data and run output (not part of Batch 0)
+/data/
+/datasets/
+/artifacts/
+/checkpoints/
+/logs/
+*.log
