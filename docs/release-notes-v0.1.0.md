@@ -4,8 +4,8 @@
 
 - **Release date (candidate):** 2026-12-08
 - **Baseline:** `main` at `6a9a6c784edca3debf8800ea24c5bd8fa3b5556d`
-- **Status:** release candidate. The repository contents are finalized for review;
-  no Git tag or GitHub Release has been created and this branch has not been merged.
+- **Status:** finalized for v0.1.0. The release tag is created from the merged
+  `main`; no GitHub Release is published as part of this task.
 
 ## Release scope
 
