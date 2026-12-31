@@ -166,7 +166,7 @@ CI matrix jobs, all successful:
 | `test (windows-latest, 3.11)` | success |
 | `test (windows-latest, 3.12)` | success |
 
-Workflow badge URLs were checked and return HTTP 200. Batch 0 PR #1 was merged; its
+Workflow badge URLs were checked and return HTTP 200. PR #1 was merged; its
 merge commit is `6a9a6c7`.
 
 ## 9. Summary

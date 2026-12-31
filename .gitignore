@@ -20,7 +20,7 @@ venv/
 .vscode/
 .idea/
 
-# Local data and run output (not part of Batch 0)
+# Local data and run output (not part of this release)
 /data/
 /datasets/
 /artifacts/

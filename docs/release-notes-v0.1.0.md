@@ -9,7 +9,7 @@
 
 ## Release scope
 
-This release packages the Batch 0 engineering foundation as a stable, demonstrable
+This release packages the engineering foundation as a stable, demonstrable
 v0.1.0. It is intentionally small: a Python package, four utility areas, a CLI, tests,
 CI, and container configuration. No dataset-management or training functionality is
 included.
@@ -89,6 +89,6 @@ This is the first release; there are no migration steps.
 
 ## Project status
 
-This release completes the engineering-foundation phase. The project is placed under
+This release completes the engineering foundation. The project is placed under
 maintenance freeze: future capabilities (dataset management, storage, loading, and
 training) remain roadmap items and are not being developed in this repository.

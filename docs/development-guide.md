@@ -35,10 +35,10 @@ GPU hardware.
 Start a Docker engine, then run these commands from the repository root:
 
 ```sh
-docker build -t mlinfra:batch0 .
-docker run --rm mlinfra:batch0 --help
-docker run --rm mlinfra:batch0 env
-docker run --rm mlinfra:batch0 config validate
+docker build -t mlinfra:0.1.0 .
+docker run --rm mlinfra:0.1.0 --help
+docker run --rm mlinfra:0.1.0 env
+docker run --rm mlinfra:0.1.0 config validate
 ```
 
 The image uses a Python 3.11 slim base and installs the package without dev extras.
@@ -47,5 +47,5 @@ The image uses a Python 3.11 slim base and installs the package without dev extr
 or `nvidia-smi` inside the image is expected; neither tool is installed there.
 
 Keep virtual environments, caches, local credentials, logs, datasets, and training
-artifacts out of Git. Do not add dependencies or modules for later batches without
+artifacts out of Git. Do not add dependencies or modules for future roadmap capabilities without
 approval.

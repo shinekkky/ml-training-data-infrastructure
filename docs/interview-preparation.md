@@ -1,6 +1,6 @@
 # ML Training Data Infrastructure v0.1.0 面试准备
 
-本文只基于当前仓库代码与配置回答，不补充代码中不存在的功能、性能数字或设计。项目是 Batch 0 的 Python 工程基础，不是完整的数据平台。
+本文只基于当前仓库代码与配置回答，不补充代码中不存在的功能、性能数字或设计。项目是 v0.1.0 的 Python 工程基础，不是完整的数据平台。
 
 | 事实 | 当前值 |
 | --- | --- |
@@ -22,17 +22,17 @@
 
 **面试官考察点**：动机是否真实，是否能说清“基础层”和“业务层”的边界。
 
-**结合项目代码的回答**：`README.md` 把 `mlinfra` 定义为 “A Python-based engineering foundation for machine learning training data infrastructure”，并明确 v0.1.0 只是 engineering foundation。`pyproject.toml` 的 description 是 “Engineering foundation for machine learning training data infrastructure”。Batch 0 实际只提供四类能力：YAML 配置读取与校验（`src/mlinfra/config.py`）、日志初始化（`src/mlinfra/logging.py`）、路径解析（`src/mlinfra/utils/paths.py`）、环境诊断（`src/mlinfra/environment.py`），再由 `src/mlinfra/cli.py` 暴露成 CLI。做它的原因是后续数据管理、加载、训练模块都需要稳定的配置入口、日志约定、跨 checkout/wheel 的路径规则和可复现的环境排障手段；先把这些地基做成可安装、可测试、可 CI 的包，再讨论数据功能。
+**结合项目代码的回答**：`README.md` 把 `mlinfra` 定义为 “A Python-based engineering foundation for machine learning training data infrastructure”，并明确 v0.1.0 只是 engineering foundation。`pyproject.toml` 的 description 是 “Engineering foundation for machine learning training data infrastructure”。v0.1.0 实际只提供四类能力：YAML 配置读取与校验（`src/mlinfra/config.py`）、日志初始化（`src/mlinfra/logging.py`）、路径解析（`src/mlinfra/utils/paths.py`）、环境诊断（`src/mlinfra/environment.py`），再由 `src/mlinfra/cli.py` 暴露成 CLI。做它的原因是后续数据管理、加载、训练模块都需要稳定的配置入口、日志约定、跨 checkout/wheel 的路径规则和可复现的环境排障手段；先把这些地基做成可安装、可测试、可 CI 的包，再讨论数据功能。
 
 **可能的追问**：为什么不用现成框架？——代码层面能确认的是项目没有引入任何数据/训练框架依赖，运行时只有 PyYAML；没有仓库证据表明做过框架选型对比，回答时应避免编造对比结论，可以谈“先建立最小可验证基础”的工程取舍。
 
-**当前项目尚未覆盖的部分**：没有任何 dataset、storage、DataLoader、profiling、PyTorch 训练或分布式执行代码；`docs/architecture.md` 的 “Deferred work” 明确把它们列为未来工作。
+**当前项目尚未覆盖的部分**：没有任何 dataset、storage、DataLoader、profiling、PyTorch 训练或分布式执行代码；`docs/architecture.md` 的 “System boundaries” 明确把它们列为未来工作。
 
 ### Q2. 项目现在有多完整？哪些明确不做？
 
 **面试官考察点**：是否会夸大完成度，是否理解“可发布的基础包”和“数据平台”的差别。
 
-**结合项目代码的回答**：当前完成的是 Batch 0 工程基础：可安装包、CLI、配置校验、日志、路径工具、环境诊断，以及 49 个测试和 GitHub Actions 配置。`README.md` 明确写着它不管理数据集、不读取图像、不加载 batch、不训练模型、不运行分布式任务。`docs/architecture.md` 的 “System boundaries” 也逐项列出当前不实现的能力，并强调没有 placeholder business modules 或相关依赖。因此正确的表述是“v0.1.0 是工程基础版本”，不是“训练数据基础设施已经完成”。
+**结合项目代码的回答**：当前完成的是 v0.1.0 工程基础：可安装包、CLI、配置校验、日志、路径工具、环境诊断，以及 49 个测试和 GitHub Actions 配置。`README.md` 明确写着它不管理数据集、不读取图像、不加载 batch、不训练模型、不运行分布式任务。`docs/architecture.md` 的 “System boundaries” 也逐项列出当前不实现的能力，并强调没有 placeholder business modules 或相关依赖。因此正确的表述是“v0.1.0 是工程基础版本”，不是“训练数据基础设施已经完成”。
 
 | 已经有 | 明确没有 |
 | --- | --- |
@@ -44,17 +44,17 @@
 
 **可能的追问**：99% coverage 是否说明功能完整？——不能。覆盖率只说明当前代码行被执行过，不能替代功能范围；详见 Q23。
 
-**当前项目尚未覆盖的部分**：没有 schema 校验、没有配置合并/覆盖机制、没有日志轮转、没有真实 GPU 或 Docker 验证；这些都不是 Batch 0 的交付内容。
+**当前项目尚未覆盖的部分**：没有 schema 校验、没有配置合并/覆盖机制、没有日志轮转、没有真实 GPU 或 Docker 验证；这些都不是 v0.1.0 的交付内容。
 
 ### Q3. 后续 roadmap 是什么？如何避免范围蔓延？
 
 **面试官考察点**：是否能把“未来计划”与“当前实现”分开，是否有交付边界意识。
 
-**结合项目代码的回答**：`docs/architecture.md` 的 “System boundaries” 列出 dataset registry/manifest/versioning、storage adapters、PyTorch DataLoader、training loop、profiling 与 distributed execution 等未实现能力。`docs/batch-0-acceptance.md` 的 review gates 要求在进入 Batch 1 前 review foundation，并明确“Do not start it without explicit approval”。这说明 roadmap 只是方向，不是已实现模块；仓库里没有为这些能力预埋业务代码或依赖。
+**结合项目代码的回答**：`docs/architecture.md` 的 “System boundaries” 列出 dataset registry/manifest/versioning、storage adapters、PyTorch DataLoader、training loop、profiling 与 distributed execution 等未实现能力。`docs/release-acceptance-checklist.md` 的 review gates 要求在开始后续功能前 review foundation，并明确“Do not start it without explicit approval”。这说明 roadmap 只是方向，不是已实现模块；仓库里没有为这些能力预埋业务代码或依赖。
 
-**可能的追问**：为什么不在 Batch 0 先搭一个 DataLoader 骨架？——骨架会引入未经验证的接口和依赖，违背“no placeholder business modules”的当前边界；应先稳定配置、路径、日志和测试基础设施。
+**可能的追问**：为什么不在 v0.1.0 先搭一个 DataLoader 骨架？——骨架会引入未经验证的接口和依赖，违背“no placeholder business modules”的当前边界；应先稳定配置、路径、日志和测试基础设施。
 
-**当前项目尚未覆盖的部分**：没有 Batch 1 的具体接口设计、验收标准或排期；本文也不能替项目编造这些内容。
+**当前项目尚未覆盖的部分**：没有后续版本的具体接口设计、验收标准或排期；本文也不能替项目编造这些内容。
 
 ## G2 Python 工程化
 
@@ -308,8 +308,8 @@
 
 **面试官考察点**：是否理解 CI 的价值与边界，能否诚实报告验证状态。
 
-**结合项目代码的回答**：两个 workflow 都在 `push` 和 `pull_request` 触发，权限仅 `contents: read`。`ci.yml` 提供干净、可重复的 Ubuntu/Windows 环境，执行 editable 安装、Ruff、pytest 和 coverage XML 上传；`lint.yml` 单独做 `ruff check` 与 `ruff format --check`。价值在于：跨平台矩阵自动复现路径/平台差异，PR 阶段就能发现失败，coverage artifact 可按 OS/Python 版本追溯，`fail-fast: false` 保留全部失败信息。边界也要说清楚：CI 安装的是 editable 包，不验证 wheel 发布物；没有 Docker build/run；没有真实 GPU，`nvidia-smi` 相关测试都是 mock；没有覆盖性能、数据集或训练。`Dockerfile` 虽然存在（`python:3.11-slim`、非 root 用户、`pip install .`、`ENTRYPOINT ["mlinfra"]`、`CMD ["--help"]`），但当前 Docker build/run **未验证**，不能声称成功；`docs/batch-0-acceptance.md` 也要求在 Docker engine 不可用时记录错误，等 engine 可达后重跑。
+**结合项目代码的回答**：两个 workflow 都在 `push` 和 `pull_request` 触发，权限仅 `contents: read`。`ci.yml` 提供干净、可重复的 Ubuntu/Windows 环境，执行 editable 安装、Ruff、pytest 和 coverage XML 上传；`lint.yml` 单独做 `ruff check` 与 `ruff format --check`。价值在于：跨平台矩阵自动复现路径/平台差异，PR 阶段就能发现失败，coverage artifact 可按 OS/Python 版本追溯，`fail-fast: false` 保留全部失败信息。边界也要说清楚：CI 安装的是 editable 包，不验证 wheel 发布物；没有 Docker build/run；没有真实 GPU，`nvidia-smi` 相关测试都是 mock；没有覆盖性能、数据集或训练。`Dockerfile` 虽然存在（`python:3.11-slim`、非 root 用户、`pip install .`、`ENTRYPOINT ["mlinfra"]`、`CMD ["--help"]`），但当前 Docker build/run **未验证**，不能声称成功；`docs/release-acceptance-checklist.md` 也要求在 Docker engine 不可用时记录错误，等 engine 可达后重跑。
 
-**可能的追问**：CI 全绿是否等于可以发布？——不等于；还要补 wheel-outside-checkout、Docker（engine 可用时）、以及实际运行结果的记录。为什么 coverage 按 job 上传而不是合并？——当前配置就是每个 matrix job 各传一份 `coverage.xml`，没有合并步骤；这是现状，不是已实现的合并策略。CI 结果能现在引用吗？——只能引用配置文件描述的行为；`docs/batch-0-acceptance.md` 明确要求 GitHub Actions 结果必须实际运行后才能报告。
+**可能的追问**：CI 全绿是否等于可以发布？——不等于；还要补 wheel-outside-checkout、Docker（engine 可用时）、以及实际运行结果的记录。为什么 coverage 按 job 上传而不是合并？——当前配置就是每个 matrix job 各传一份 `coverage.xml`，没有合并步骤；这是现状，不是已实现的合并策略。CI 结果能现在引用吗？——只能引用配置文件描述的行为；`docs/release-acceptance-checklist.md` 明确要求 GitHub Actions 结果必须实际运行后才能报告。
 
 **当前项目尚未覆盖的部分**：没有 Docker CI、wheel 构建/安装 CI、依赖漏洞扫描、覆盖率阈值、release/publish 流程；没有真实硬件验证。

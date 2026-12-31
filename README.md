@@ -255,13 +255,13 @@ Future directions, **not started**:
 3. **High-performance Data Loading** — efficient batch pipelines.
 4. **Training Execution and Monitoring** — training integration and observability.
 
-These are plans only; no Batch 1+ module exists in this repository.
+These are plans only; no module for them exists in this repository.
 
 ## Documentation
 
 - [Architecture and design decisions](docs/architecture.md)
 - [Development guide](docs/development-guide.md)
-- [Batch 0 acceptance checklist](docs/batch-0-acceptance.md)
+- [Release acceptance checklist](docs/release-acceptance-checklist.md)
 - [Release readiness audit](docs/release-readiness-audit.md)
 - [Release validation record](docs/release-validation.md)
 - [Release notes v0.1.0](docs/release-notes-v0.1.0.md)

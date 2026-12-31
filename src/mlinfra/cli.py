@@ -1,4 +1,4 @@
-"""Command-line entry point for Batch 0 infrastructure utilities."""
+"""Command-line entry point for ML training data infrastructure utilities."""
 
 import argparse
 import sys

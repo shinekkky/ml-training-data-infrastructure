@@ -12,8 +12,8 @@
 | Working tree | Clean (`git status --short` empty) |
 | Branch | `main` |
 | HEAD | `6a9a6c7` — merge commit for PR #1 |
-| Batch 0 commit | `2d225f4` — `feat: initialize ML training data infrastructure foundation` |
-| Batch 0 merged | Yes; `main` contains the full Batch 0 tree |
+| Foundation commit | `2d225f4` — `feat: initialize ML training data infrastructure foundation` |
+| Foundation merged | Yes; `main` contains the full v0.1.0 tree |
 | Remote | `origin` → `https://github.com/shinekkky/ml-training-data-infrastructure.git` |
 | Local vs remote `main` | Identical (`6a9a6c7` = `origin/main`) |
 | Merge conflicts | None |
@@ -27,7 +27,7 @@ Actual tracked structure (30 files):
 ml-training-data-infrastructure/
 ├── .github/workflows/{ci.yml, lint.yml}
 ├── configs/default.yaml
-├── docs/{architecture.md, batch-0-acceptance.md, development-guide.md}
+├── docs/{architecture.md, release-acceptance-checklist.md, development-guide.md}
 ├── scripts/environment_check.py
 ├── src/mlinfra/
 │   ├── __init__.py, cli.py, config.py, environment.py, logging.py
@@ -68,12 +68,12 @@ No empty or placeholder business modules were found.
 
 | # | Finding | Severity | Resolution |
 | --- | --- | --- | --- |
-| 1 | README was a minimal Batch 0 install note. It did not present features, architecture, test/CI evidence, limits, or roadmap in a form suitable for public review. | Medium | README rewritten for v0.1.0 (Phase B). |
-| 2 | `docs/architecture.md` described modules briefly but lacked design rationale, call flows, and explicit boundaries. | Medium | Architecture document expanded with diagrams, module responsibilities, design decisions, and boundaries (Phase C). |
+| 1 | README was a minimal install note. It did not present features, architecture, test/CI evidence, limits, or roadmap in a form suitable for public review. | Medium | README rewritten for v0.1.0. |
+| 2 | `docs/architecture.md` described modules briefly but lacked design rationale, call flows, and explicit boundaries. | Medium | Architecture document expanded with diagrams, module responsibilities, design decisions, and boundaries. |
 | 3 | Default configuration exists twice (`configs/` and inside the package). | Low | Accepted by design. The packaged copy is required for wheel installs; a test asserts both parse to the same data. Documented in the architecture. |
 | 4 | Docker image has never been built or run because no Docker engine is available on the development machine. | Low (environment limitation) | Not a code defect. Recorded as **NOT VERIFIED** in README, release notes, and validation report; exact commands provided. |
-| 5 | Editable installs originally failed on a non-ASCII Windows checkout path (`.pth` decoded with GBK). | Info (fixed in Batch 0) | `[tool.hatch.build] dev-mode-exact = true` uses an import hook; verified in the clean release environment. |
-| 6 | GitHub CI results exist for Batch 0 but must be re-checked rather than assumed. | Info | Re-queried the GitHub API; latest `main` CI and Lint runs are successful (see validation report). |
+| 5 | Editable installs originally failed on a non-ASCII Windows checkout path (`.pth` decoded with GBK). | Info (fixed in v0.1.0) | `[tool.hatch.build] dev-mode-exact = true` uses an import hook; verified in the clean release environment. |
+| 6 | GitHub CI results exist for v0.1.0 but must be re-checked rather than assumed. | Info | Re-queried the GitHub API; latest `main` CI and Lint runs are successful (see validation report). |
 
 No critical issues were found. No code changes were required for correctness; the only
 source change in this task is additional release documentation.
